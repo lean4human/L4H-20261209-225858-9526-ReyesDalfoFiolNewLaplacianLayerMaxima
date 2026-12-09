@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-225858-9526-ReyesDalfoFiolNewLaplacianLayerMaxima",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple undirected graph $G$ on $n$ vertices, let $F_j(G)$ be its $j$-token graph. Its vertices are the $j$-element subsets of $V(G)$. Two subsets are adjacent if one is obtained from the other by moving a token along an edge of $G$ to an unoccupied vertex. In particular, $F_0(G)$ has one vertex, the empty subset.\n\nLet $\\operatorname{Sp}_j(G)$ be the eigenvalue multiset of the real Laplacian $D-A$ of $F_j(G)$, where $D$ is its diagonal degree matrix and $A$ its adjacency matrix. For each $1\\le j\\le\\lfloor n/2\\rfloor$, set\n$$\n\\Delta_j(G)=\\operatorname{Sp}_j(G)-\\operatorname{Sp}_{j-1}(G),\\qquad\n\\rho_j(G)=\\max\\Delta_j(G).\n$$\nThe difference subtracts the multiplicities of each eigenvalue. Each $\\Delta_j(G)$ is nonempty in this range.\n\nIs it true that for every such $G$ and every integer $k$ with $1\\le k<\\lfloor n/2\\rfloor$,\n$$\n\\rho_k(G)\\le\\rho_{k+1}(G)?\n$$",
+          "title": "Reyes–Dalfó–Fiol Conjecture 3.3 on Successive Laplacian Layer Maxima of Token Graphs",
+          "value": "The conjecture asks how the largest eigenvalue among the newly contributed Laplacian eigenvalues changes when a token is added. It concerns the layers left after inherited eigenvalues have been removed with their multiplicities."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有 $n$ 个顶点的有限无向简单图，记 $F_j(G)$ 为它的 $j$-代币图。其顶点是 $V(G)$ 的所有 $j$ 元子集。若能将一个代币沿 $G$ 的一条边移到空顶点，使一个子集变成另一个，则这两个子集相邻。特别地，$F_0(G)$ 的唯一顶点是空集。\n\n记 $\\operatorname{Sp}_j(G)$ 为 $F_j(G)$ 的实拉普拉斯矩阵 $D-A$ 的特征值多重集，其中 $D$ 是度对角矩阵，$A$ 是邻接矩阵。对每个 $1\\le j\\le\\lfloor n/2\\rfloor$，令\n$$\n\\Delta_j(G)=\\operatorname{Sp}_j(G)-\\operatorname{Sp}_{j-1}(G),\\qquad\n\\rho_j(G)=\\max\\Delta_j(G).\n$$\n这里的差按每个特征值的重数相减。在上述范围内，每个 $\\Delta_j(G)$ 都非空。\n\n对每个这样的 $G$ 和每个满足 $1\\le k<\\lfloor n/2\\rfloor$ 的整数 $k$，是否都有\n$$\n\\rho_k(G)\\le\\rho_{k+1}(G)?\n$$",
+          "title": "Reyes–Dalfó–Fiol 猜想 3.3：代币图相邻拉普拉斯新谱层最大值的单调性",
+          "value": "这条猜想考察增加一个代币时，新出现的拉普拉斯特征值中的最大值如何变化。每一层都按重数扣除上一层继承下来的特征值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "M. A. Reyes",
+          "C. Dalfó",
+          "M. A. Fiol"
+        ],
+        "locator": "§3, Conjecture 3.3, printed and PDF p. 9. The k-spectral radius is defined in Definition 3.1 on p. 8.",
+        "path": "README.md",
+        "prior_credit": "Reyes, Dalfó, and Fiol posed the monotonicity conjecture in 2023. The fixed TrureTuring formalization gives a complete refutation using the connected four-vertex star. Its archive credits Dongsheng Wei for the star and two-token cycle spectral ingredients.",
+        "revision": "abae46f84f057f75db439507f76c7dc96571eb9b",
+        "sha256": "80817fb97d2cacbe51af9beb8173938832582dfdee918c5a84877c7eeb34aa00"
+      },
+      "state": "preparing",
+      "target_digest": "b50649d276303cbae211bf2bf5c20277e34edde9c98a44b46ac268b5b2c66c6f"
+    }
+  }
 }
