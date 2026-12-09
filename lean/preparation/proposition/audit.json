@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Orders below four have no successive positive indices in the allowed comparison range.",
+      "clause": "graph-domain",
+      "conclusion": "Every finite simple undirected graph is subject to the comparison at its admissible indices.",
+      "definitions": "SimpleGraph has symmetric irreflexive adjacency. Relabeling by Fin n preserves token moves and the Laplacian spectra.",
+      "dependencies": "Fin n names the vertices and DecidableRel supplies computational tests for graph adjacency.",
+      "hypotheses": "Section 3 uses “For any graph G.” Decidable adjacency supplies finite matrix entries and is available classically.",
+      "nonvacuity": "The connected star on four vertices is admissible and has a comparison at k = 1.",
+      "quantifiers": "The source quantifies every graph. Lean ranges over each order n and each graph on Fin n.",
+      "scope_and_credit": "The paper uses a simple connected convention in §2.1. The reviewed quantification follows the explicit wording of Conjecture 3.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero tokens the empty subset is the only vertex, and no singleton differences can occur.",
+      "clause": "token-graph",
+      "conclusion": "The construction gives the source token graph with a single permitted move as adjacency.",
+      "definitions": "Set.powersetCard contains fixed-size subsets. The two singleton differences describe exactly one exchanged vertex.",
+      "dependencies": "Set.powersetCard supplies the vertices and the induced adjacency is decidable by the instance at lines 14–18.",
+      "hypotheses": "The exchange travels along an edge of G to a vertex outside the initial configuration.",
+      "nonvacuity": "At zero tokens the empty subset exists. At positive admissible levels j is at most n, so configurations also exist.",
+      "quantifiers": "For each base graph and token count, adjacency ranges over all pairs of token configurations.",
+      "scope_and_credit": "Section 1 defines token graphs and attributes the move description to Fabila-Monroy and coauthors. Section 3 adopts F₀.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton F₀ has one zero eigenvalue. Additional zero eigenvalues in disconnected graphs retain their multiplicities.",
+      "clause": "laplacian-spectrum",
+      "conclusion": "The resulting multiset records each Laplacian eigenvalue with its spectral multiplicity.",
+      "definitions": "The ordinary real Laplacian is the degree diagonal minus adjacency. Mapping every eigenvalue index retains multiplicity.",
+      "dependencies": "Mathlib supplies the graph Laplacian, its Hermitian property over ℝ, and the indexed eigenvalue family.",
+      "hypotheses": "A finite simple undirected token graph gives a real symmetric ordinary Laplacian with a finite vertex type.",
+      "nonvacuity": "The number of eigenvalue indices equals the number of configurations, including one configuration at zero tokens.",
+      "quantifiers": "At each level the eigenvalue family ranges over all indices of the finite token graph Laplacian.",
+      "scope_and_credit": "Section 2.1 defines D − A, and the opening of §3 specifies the Laplacian spectrum for this conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = 1, the subtrahend is the zero-token spectrum, consisting of a single zero.",
+      "clause": "spectral-layer",
+      "conclusion": "The remaining multiset contains the new eigenvalue occurrences for the current layer.",
+      "definitions": "Multiset subtraction deducts the previous multiplicity separately for each real eigenvalue.",
+      "dependencies": "Both spectra use the same token graph and Laplacian constructors. The spectral nesting in (5) identifies the inherited occurrences.",
+      "hypotheses": "The positive lower bound ensures that natural subtraction gives the intended predecessor k − 1.",
+      "nonvacuity": "The current spectrum has more entries than the preceding one at all admissible positive indices.",
+      "quantifiers": "For each graph, the difference is formed separately at every admissible positive index.",
+      "scope_and_credit": "Definition 3.1 defines the multiset difference, and equation (5) cites Dalfó and coauthors for spectral nesting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both ends of the layer domain are included. For n = 0 and n = 1 the domain is empty.",
+      "clause": "layer-domain",
+      "conclusion": "The support of each admissible residual multiset is nonempty, so the maximum is defined.",
+      "definitions": "The support toFinset contains the eigenvalues of positive remaining multiplicity.",
+      "dependencies": "The proof uses the cardinality of the eigenvalue multiset and the strict increase in fixed-size subset counts.",
+      "hypotheses": "Natural division by two computes the floor. The lemma assumes positivity and the inclusive midpoint bound.",
+      "nonvacuity": "Strict binomial growth gives more eigenvalues in the current level even when their numerical values coincide.",
+      "quantifiers": "Every n, every graph and every j from one through floor(n/2) are covered by the nonemptiness lemma.",
+      "scope_and_credit": "The paragraph after Definition 3.1 gives the same binomial-count justification for existence of the two extrema.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoint layers are allowed. Repetitions of a remaining eigenvalue give the same maximum value.",
+      "clause": "layer-maximum",
+      "conclusion": "The resulting real number is the largest new Laplacian eigenvalue, the k-spectral radius of Definition 3.1.",
+      "definitions": "A nonempty finite multiset and its support have the same maximum. Deduplication happens after subtraction.",
+      "dependencies": "Computing the maximum uses the residual Multiset, its finite support and Finset.max prime.",
+      "hypotheses": "The positive index and inclusive midpoint bound imply the nonemptiness proof supplied to Finset.max prime.",
+      "nonvacuity": "The internal lemma supplies a nonempty support on the whole domain of the maximum operation.",
+      "quantifiers": "The maximum is taken for every admissible layer of each graph in the stated domain.",
+      "scope_and_credit": "The maximum is the second extremum in Definition 3.1 and supplies the terms compared in Conjecture 3.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last comparison starts at floor(n/2) − 1. For orders below four there is no comparison.",
+      "clause": "successive-comparison",
+      "conclusion": "The inequality is rho(k) ≤ rho(k + 1), and every adjacent inequality together expresses the displayed chain.",
+      "definitions": "Both values are maxima of residual real Laplacian layers. The second value uses the successor token count.",
+      "dependencies": "The target applies rho twice with proofs of both bounds. Transitivity joins the adjacent comparisons in the chain.",
+      "hypotheses": "The strict upper bound admits k + 1 as a layer index, and the lower bound makes both indices positive.",
+      "nonvacuity": "At n = 4 and k = 1 both sides are defined and the comparison is substantive, as in the connected star.",
+      "quantifiers": "Every graph and every positive k below floor(n/2) appears in the adjacent comparisons. Positivity permits natural indices.",
+      "scope_and_credit": "Reyes, Dalfó, and Fiol pose Conjecture 3.3. They phrase the subsequent equality with the full radius as a conditional consequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fdc32ed78858ede0c669f7466f6c865f5a95d69e7f64e7589a5bd7c54bad7406",
+  "repository": "lean4human/L4H-20261209-225858-9526-ReyesDalfoFiolNewLaplacianLayerMaxima",
+  "reviewer_operation": "site-review-kyuvDv_o1-mdOzRWMLWSv5q41ZPfWlFfcYkj447_XUU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript and target account for the §1 token graph, §2.1 ordinary Laplacian, §3 zero-token convention, and Definition 3.1 including multiplicities, domain bounds and nonemptiness. The quantifiers and adjacent comparisons express the entire chain in Conjecture 3.3. The subsequent full-radius equality is conditional on this chain. Conjecture 3.2 and the two full-spectrum questions on p. 16 have separate source coordinates.",
+  "source_digest": "80817fb97d2cacbe51af9beb8173938832582dfdee918c5a84877c7eeb34aa00",
+  "target_id": "proposition"
+}
