@@ -24,6 +24,30 @@
           "value": "这条猜想考察增加一个代币时，新出现的拉普拉斯特征值中的最大值如何变化。每一层都按重数扣除上一层继承下来的特征值。"
         }
       },
+      "review": {
+        "boundary_cases": "F₀ enters the first subtraction. The maximum domain ends at floor(n/2) and the comparison starts only at smaller positive indices.",
+        "correspondence": {
+          "conclusion": "The comparison is rho(k) ≤ rho(k + 1) for every positive k below floor(n/2), which expresses the full chain.",
+          "correspondence": "Both decoded languages, the frozen manuscript and Lean agree on token moves, ordinary Laplacian, multiplicities, the two distinct bounds and the inequality direction.",
+          "definitions": "Section 1 defines token moves, §2.1 defines D − A, and Definition 3.1 takes the maximum of a multiset difference of consecutive spectra.",
+          "hypotheses": "The target follows “For any graph G” in §3, with finite simple undirected graphs. The connected witness also lies in the convention used in §2.1.",
+          "reviewer": "site-review-kyuvDv_o1-mdOzRWMLWSv5q41ZPfWlFfcYkj447_XUU",
+          "scope": "This is the whole new-layer maximum comparison in Conjecture 3.3. The minimum conjecture and the two full-spectrum questions have separate source coordinates.",
+          "source_statement": "Conjecture 3.3 on p. 9 asks whether the successive k-spectral radii from Definition 3.1 are nondecreasing."
+        },
+        "dependencies": "The target uses Mathlib simple graphs, fixed-cardinality subsets, ordinary real Laplacians, Hermitian eigenvalues, multiset subtraction and finite maxima.",
+        "domains": "The finite graph is represented on Fin n. The source uses positive integer layer indices, which are naturals, and the spectral multiset is real.",
+        "evidence": {
+          "audit_sha256": "4d83996925d0e5ae430c2a02cd348c7bffe96d7f130f5911a78ce9260a059920",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fdc32ed78858ede0c669f7466f6c865f5a95d69e7f64e7589a5bd7c54bad7406"
+        },
+        "nonvacuity": "Strictly increasing binomial counts ensure each maximum exists. The connected four-vertex star has an admissible comparison at k = 1.",
+        "preparer": "site-publication-abae46f84f057f75db439507f76c7dc96571eb9b",
+        "reviewer": "site-review-kyuvDv_o1-mdOzRWMLWSv5q41ZPfWlFfcYkj447_XUU",
+        "source_sha256": "80817fb97d2cacbe51af9beb8173938832582dfdee918c5a84877c7eeb34aa00",
+        "target_digest": "b50649d276303cbae211bf2bf5c20277e34edde9c98a44b46ac268b5b2c66c6f"
+      },
       "source": {
         "authors": [
           "M. A. Reyes",
@@ -36,7 +60,7 @@
         "revision": "abae46f84f057f75db439507f76c7dc96571eb9b",
         "sha256": "80817fb97d2cacbe51af9beb8173938832582dfdee918c5a84877c7eeb34aa00"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b50649d276303cbae211bf2bf5c20277e34edde9c98a44b46ac268b5b2c66c6f"
     }
   }
