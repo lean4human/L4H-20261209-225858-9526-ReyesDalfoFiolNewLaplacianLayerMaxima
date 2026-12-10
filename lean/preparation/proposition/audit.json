@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural division by two computes the floor. Orders below four contribute no adjacent comparison and are covered vacuously.",
+      "clause": "graph-and-quantifiers",
+      "conclusion": "For each admissible index the quantified target asks for the successive inequality with the earlier level on the left.",
+      "definitions": "Fin n labels the vertices of an arbitrary graph of order n. SimpleGraph gives symmetric, irreflexive adjacency.",
+      "dependencies": "The graph carrier, adjacency relation and arithmetic variables use the standalone Mathlib import.",
+      "hypotheses": "The natural index satisfies 1 ≤ k and k < n / 2. Decidable adjacency is available on finite vertex sets and imposes no graph property.",
+      "nonvacuity": "At order four the index k = 1 is admissible, so the universal proposition has actual comparison instances.",
+      "quantifiers": "The target quantifies over every natural order, every simple graph of that order, and every admissible adjacent-level index.",
+      "scope_and_credit": "Conjecture 3.3 expressly says “For any graph G” in its own Laplacian section. Earlier connected-graph setup for local spectra and the §4 adjacency restriction have their own scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident configurations have empty differences. A move reverses by swapping the witnesses and using symmetry of base adjacency.",
+      "clause": "token-configurations-and-moves",
+      "conclusion": "The Lean adjacency is equivalent to making a single move along a base edge with no collision of tokens.",
+      "definitions": "Set.powersetCard represents subsets of exact size. The two singleton differences are the removed and inserted vertices.",
+      "dependencies": "Mathlib provides finite powersets and simple graphs. A local instance supplies decidability of token-graph adjacency.",
+      "hypotheses": "The insertion vertex is absent from the first configuration and the two exchanged vertices satisfy the base adjacency relation.",
+      "nonvacuity": "For one token, configurations are singletons and moves recover the edges of the base graph.",
+      "quantifiers": "The construction ranges over every level and every pair of configurations, with existential witnesses for the exchanged vertices.",
+      "scope_and_credit": "The definition is the unweighted token graph of §1 with indistinguishable tokens occupying distinct vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even a base graph with no vertices has a unique empty configuration. The stated domain never asks for a zero-level radius.",
+      "clause": "zero-token-level",
+      "conclusion": "The ordinary Laplacian of the singleton zero-token graph has the sole eigenvalue zero with multiplicity one.",
+      "definitions": "A subset of natural cardinality zero is the empty subset, so tokenGraph G 0 is a one-vertex simple graph.",
+      "dependencies": "The zero-token object follows from the general tokenGraph construction and the layer definition uses it without an extra axiom.",
+      "hypotheses": "The first residual layer has k = 1, so the expression k - 1 in the Lean definition indeed evaluates to zero.",
+      "nonvacuity": "The k = 1 comparison at order four uses the zero-token spectrum to define its first residual layer.",
+      "quantifiers": "The zero-token convention applies to every base graph and is used when the level in the residual spectrum is one.",
+      "scope_and_credit": "The singleton convention and its position as the previous spectrum are given explicitly at the start of §3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues are included with their actual multiplicities. No spectral restriction is imposed for a disconnected graph.",
+      "clause": "ordinary-laplacian-spectrum",
+      "conclusion": "Multiplicity is retained by Multiset.map on the entire index multiset Finset.univ.val.",
+      "definitions": "The real Mathlib lapMatrix is the degree diagonal minus adjacency. Its Hermitian eigenvalue enumeration is mapped into a multiset.",
+      "dependencies": "The finite index enumeration and the Hermitian Laplacian spectral API are provided by Mathlib.",
+      "hypotheses": "The input graph is finite and simple, and its symmetric adjacency gives a real symmetric ordinary Laplacian.",
+      "nonvacuity": "The one-vertex level gives the single zero eigenvalue. Positive-level spectra each have as many entries as vertices of that token graph.",
+      "quantifiers": "Each finite token-graph level has its own full real spectrum, enumerated over one index for each vertex of that graph.",
+      "scope_and_credit": "Section 3 fixes the Laplacian convention explicitly for the whole section in which Definition 3.1 and Conjecture 3.3 appear.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = 1 the subtraction removes the single inherited zero. At the last admissible level it removes the spectrum of the preceding level.",
+      "clause": "multiplicity-subtraction",
+      "conclusion": "The output is the multiset of newly contributed eigenvalues. The maximum operation on that residual is justified by the next clause.",
+      "definitions": "Both operands inhabit Multiset ℝ. Subtraction removes the previous multiplicities from the current multiplicities before taking a maximum.",
+      "dependencies": "The layer uses Mathlib multiset subtraction. Spectrum inclusion with multiplicity is the context of equation (5).",
+      "hypotheses": "The use of this layer in a radius requires 1 ≤ j ≤ floor(n/2). The previous index is a legitimate natural number.",
+      "nonvacuity": "The current multiset is strictly larger in cardinality than the preceding one on the admissible range, so a residual occurrence always remains.",
+      "quantifiers": "For each source-admissible level j, subtract the preceding level spectrum of the very same base graph.",
+      "scope_and_credit": "The multiset in Definition 3.1 tracks eigenvalue occurrences, so a value can survive after some of its copies have been removed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-token graph supplies the preceding spectrum at level one. The level floor(n/2) is included in the maximum domain.",
+      "clause": "nonempty-maximum",
+      "conclusion": "The maximum of the multiset and that of its support agree because repeated occurrences have the same order value.",
+      "definitions": "The layer is converted to its finite support only after subtraction. Finset.max′ computes the greatest real entry of that support.",
+      "dependencies": "The helper at Target.lean lines 37–64 uses spectrum cardinality, fixed-cardinality subsets and strict growth of adjacent binomial coefficients. The qualified simp name at line 40 expands the intended multiset definition.",
+      "hypotheses": "The two index bounds supplied to rho are exactly the bounds of Definition 3.1, and its nonemptiness evidence is derived internally.",
+      "nonvacuity": "A vanishing multiset difference would force the current spectrum cardinality to be at most its predecessor. Strict binomial growth contradicts this.",
+      "quantifiers": "Every level with 1 ≤ j ≤ floor(n/2) has a real residual maximum, including the upper endpoint.",
+      "scope_and_credit": "The original paper mentions binomial growth immediately after Definition 3.1. The Lean helper discharges that domain obligation for all specified graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When there is at most one layer no comparison is required. At the last admissible comparison the right side is the final layer.",
+      "clause": "successive-maxima-inequality",
+      "conclusion": "The target is the non-strict inequality from earlier to later. All adjacent inequalities express the source’s full chain by transitivity.",
+      "definitions": "The symbols rho on both sides denote Definition 3.1 applied to their respective residual spectra of the same graph.",
+      "dependencies": "The target imports Mathlib alone and constructs both layer maxima internally. The separate proof candidate pins the upstream result.",
+      "hypotheses": "The admissible comparison index gives the left bound directly and supplies 1 ≤ k + 1 ≤ floor(n/2) on the right.",
+      "nonvacuity": "At n = 4 and k = 1 the two successive maxima are both defined. The fixed TrureTuring witness has values four and three.",
+      "quantifiers": "For an arbitrary finite graph and every positive k strictly below the last layer, compare the kth and (k+1)st maxima.",
+      "scope_and_credit": "Reyes, Dalfó and Fiol proposed Conjecture 3.3. The following full-spectrum equality is presented as a conditional consequence of this conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0e21c43ba83a7b298da6a7b81cdaeb4f595fa771e6ed44e349d01abd69ed6207",
+  "repository": "lean4human/L4H-20261209-225858-9526-ReyesDalfoFiolNewLaplacianLayerMaxima",
+  "reviewer_operation": "site-review-NYemBT2we0aPQ38hzA133BUEv4h461YBWOMnscGgrYU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper introduces the actual token graph in §1, defines the ordinary Laplacian in §2.1, and fixes the singleton zero level and the multiplicity-respecting residual maximum in §3. Definition 3.1 supplies the inclusive domain and its nonemptiness observation. Taking all adjacent pairs of the displayed chain on page 9 is exactly Conjecture 3.3. The frozen manuscript and Lean fragments cover the graph and index quantifiers, moves, spectra, subtraction, nonempty maximum, and inequality direction. Conjecture 3.2 and the subsequent conditional remark carry no additional hypotheses or conclusions for this target.",
+  "source_digest": "0bc756783f4b436e227b0caaedaaafd64afed644dd345d77e995548e7a9598ba",
+  "target_id": "proposition"
+}
