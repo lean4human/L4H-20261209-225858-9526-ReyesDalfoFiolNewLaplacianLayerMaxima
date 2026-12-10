@@ -33,11 +33,11 @@
         "locator": "§3, Conjecture 3.3, printed and PDF p. 9. The k-spectral radius is defined in Definition 3.1 on p. 8.",
         "path": "README.md",
         "prior_credit": "Reyes, Dalfó, and Fiol posed the monotonicity conjecture in 2023. The fixed TrureTuring formalization gives a complete refutation using the connected four-vertex star. Its archive credits Dongsheng Wei for the star and two-token cycle spectral ingredients.",
-        "revision": "abae46f84f057f75db439507f76c7dc96571eb9b",
-        "sha256": "80817fb97d2cacbe51af9beb8173938832582dfdee918c5a84877c7eeb34aa00"
+        "revision": "6f9b0ce37a80d1939283343961fa739ecbe0d9e5",
+        "sha256": "0bc756783f4b436e227b0caaedaaafd64afed644dd345d77e995548e7a9598ba"
       },
       "state": "preparing",
-      "target_digest": "b50649d276303cbae211bf2bf5c20277e34edde9c98a44b46ac268b5b2c66c6f"
+      "target_digest": "a71444ae567c9a0d43f1da79045b0ee6ddada04ba59ac973282ddbb1abc30a57"
     }
   }
 }
