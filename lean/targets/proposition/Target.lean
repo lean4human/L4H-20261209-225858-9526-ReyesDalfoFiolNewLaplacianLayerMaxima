@@ -37,7 +37,7 @@ open ReyesDalfoFiolLayerMaxima (layer)
 private theorem reyesDalfoFiolSpectrumCard {V : Type*} [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] :
     (spectrum G).card = Fintype.card V := by
-  simp [spectrum]
+  simp [ReyesDalfoFiolLayerMaxima.spectrum]
 
 private theorem reyesDalfoFiolLayerNonempty {n : ℕ} (G : SimpleGraph (Fin n))
     [DecidableRel G.Adj] (k : ℕ) (hk : 1 ≤ k) (hkn : k ≤ n / 2) :
