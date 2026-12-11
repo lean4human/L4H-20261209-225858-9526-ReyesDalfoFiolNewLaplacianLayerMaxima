@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$G$ is a finite simple undirected graph on $n$ vertices. The successive comparison is taken at every integer $k$ with $1\\le k<\\lfloor n/2\\rfloor$.",
+      "id": "graph-and-quantifiers",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    ∀ (k : ℕ) (hk : 1 ≤ k) (hkn : k < n / 2),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its vertices are the $j$-element subsets of $V(G)$. Two subsets are adjacent if one is obtained from the other by moving a token along an edge of $G$ to an unoccupied vertex.",
+      "id": "token-configurations-and-moves",
+      "lean_fragment": "def ReyesDalfoFiolLayerMaxima.tokenGraph {V : Type*} [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) : SimpleGraph (Set.powersetCard V k) where\n  Adj s t := ∃ u v, s.val \\ t.val = {u} ∧ t.val \\ s.val = {v} ∧ G.Adj u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In particular, $F_0(G)$ has one vertex, the empty subset.",
+      "id": "zero-token-level",
+      "lean_fragment": "/-- The multiset of eigenvalues remaining after subtraction of the previous spectrum. -/\nnoncomputable def ReyesDalfoFiolLayerMaxima.layer {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (k : ℕ) : Multiset ℝ := by\n  classical\n  exact spectrum (tokenGraph G k) - spectrum (tokenGraph G (k - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\operatorname{Sp}_j(G)$ be the eigenvalue multiset of the real Laplacian $D-A$ of $F_j(G)$, where $D$ is its diagonal degree matrix and $A$ its adjacency matrix.",
+      "id": "ordinary-laplacian-spectrum",
+      "lean_fragment": "noncomputable def ReyesDalfoFiolLayerMaxima.spectrum {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Multiset ℝ :=\n  Multiset.map (G.isHermitian_lapMatrix ℝ).eigenvalues Finset.univ.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Delta_j(G)=\\operatorname{Sp}_j(G)-\\operatorname{Sp}_{j-1}(G),\\qquad\n\\rho_j(G)=\\max\\Delta_j(G).\n$$\nThe difference subtracts the multiplicities of each eigenvalue. Each $\\Delta_j(G)$ is nonempty in this range.",
+      "id": "multiplicity-subtraction",
+      "lean_fragment": "noncomputable def ReyesDalfoFiolLayerMaxima.layer {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (k : ℕ) : Multiset ℝ := by\n  classical\n  exact spectrum (tokenGraph G k) - spectrum (tokenGraph G (k - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\operatorname{Sp}_j(G)$ be the eigenvalue multiset of the real Laplacian $D-A$ of $F_j(G)$, where $D$ is its diagonal degree matrix and $A$ its adjacency matrix. For each $1\\le j\\le\\lfloor n/2\\rfloor$, set\n$$\n\\Delta_j(G)=\\operatorname{Sp}_j(G)-\\operatorname{Sp}_{j-1}(G),\\qquad\n\\rho_j(G)=\\max\\Delta_j(G).\n$$\nThe difference subtracts the multiplicities of each eigenvalue. Each $\\Delta_j(G)$ is nonempty in this range.",
+      "id": "nonempty-maximum",
+      "lean_fragment": "noncomputable def ReyesDalfoFiolLayerMaxima.rho {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (k : ℕ) (hk : 1 ≤ k) (hkn : k ≤ n / 2) : ℝ := by\n  classical\n  exact (layer G k).toFinset.max' (reyesDalfoFiolLayerNonempty G k hk hkn)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every such $G$ and every integer $k$ with $1\\le k<\\lfloor n/2\\rfloor$,\n$$\n\\rho_k(G)\\le\\rho_{k+1}(G)?\n$$",
+      "id": "successive-maxima-inequality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    ∀ (k : ℕ) (hk : 1 ≤ k) (hkn : k < n / 2),\n      rho G k hk (Nat.le_of_lt hkn) ≤\n        rho G (k + 1) (by omega) (by omega)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6f9b0ce37a80d1939283343961fa739ecbe0d9e5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target represents the actual token moves, subtracts full Laplacian multisets and proves that the layer maximum exists on the source domain. The pinned counterexample has adjacent maxima four and three.",
+      "credit": "M. A. Reyes, C. Dalfó and M. A. Fiol stated Conjecture 3.3 in the 2023 preprint. TrureTuring records the formal refutation and its archive credits Dongsheng Wei for the star and two-token cycle spectral ingredients.",
+      "motivation": "Successive token graphs inherit Laplacian eigenvalues with multiplicity. The conjecture asks how the largest value of the genuinely new portion changes as a token is added.",
+      "statement": "For a finite simple undirected graph $G$ on $n$ vertices, let $F_j(G)$ be its $j$-token graph. Its vertices are the $j$-element subsets of $V(G)$. Two subsets are adjacent if one is obtained from the other by moving a token along an edge of $G$ to an unoccupied vertex. In particular, $F_0(G)$ has one vertex, the empty subset.\n\nLet $\\operatorname{Sp}_j(G)$ be the eigenvalue multiset of the real Laplacian $D-A$ of $F_j(G)$, where $D$ is its diagonal degree matrix and $A$ its adjacency matrix. For each $1\\le j\\le\\lfloor n/2\\rfloor$, set\n$$\n\\Delta_j(G)=\\operatorname{Sp}_j(G)-\\operatorname{Sp}_{j-1}(G),\\qquad\n\\rho_j(G)=\\max\\Delta_j(G).\n$$\nThe difference subtracts the multiplicities of each eigenvalue. Each $\\Delta_j(G)$ is nonempty in this range.\n\nIs it true that for every such $G$ and every integer $k$ with $1\\le k<\\lfloor n/2\\rfloor$,\n$$\n\\rho_k(G)\\le\\rho_{k+1}(G)?\n$$",
+      "title": "Reyes–Dalfó–Fiol Conjecture 3.3 on Successive Laplacian Layer Maxima of Token Graphs"
+    },
+    "zh": {
+      "contribution": "Lean 题目以定基数子集及合法移动构造代币图，按重数扣除前层谱，并证明原定义域内的谱层非空。固定反例的相邻层最大值分别为四和三。",
+      "credit": "M. A. Reyes、C. Dalfó 与 M. A. Fiol 在 2023 年预印本提出猜想 3.3。TrureTuring 登记了形式化否证，其档案将星图及二代币圈图的谱计算材料归功于 Dongsheng Wei。",
+      "motivation": "逐层增加代币时，拉普拉斯谱会按重数继承上一层的谱。猜想询问扣除继承项之后，新谱层的最大值是否单调不减。",
+      "statement": "设 $G$ 是有 $n$ 个顶点的有限无向简单图，记 $F_j(G)$ 为它的 $j$-代币图。其顶点是 $V(G)$ 的所有 $j$ 元子集。若能将一个代币沿 $G$ 的一条边移到空顶点，使一个子集变成另一个，则这两个子集相邻。特别地，$F_0(G)$ 的唯一顶点是空集。\n\n记 $\\operatorname{Sp}_j(G)$ 为 $F_j(G)$ 的实拉普拉斯矩阵 $D-A$ 的特征值多重集，其中 $D$ 是度对角矩阵，$A$ 是邻接矩阵。对每个 $1\\le j\\le\\lfloor n/2\\rfloor$，令\n$$\n\\Delta_j(G)=\\operatorname{Sp}_j(G)-\\operatorname{Sp}_{j-1}(G),\\qquad\n\\rho_j(G)=\\max\\Delta_j(G).\n$$\n这里的差按每个特征值的重数相减。在上述范围内，每个 $\\Delta_j(G)$ 都非空。\n\n对每个这样的 $G$ 和每个满足 $1\\le k<\\lfloor n/2\\rfloor$ 的整数 $k$，是否都有\n$$\n\\rho_k(G)\\le\\rho_{k+1}(G)?\n$$",
+      "title": "Reyes–Dalfó–Fiol 猜想 3.3：代币图相邻拉普拉斯新谱层最大值的单调性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-225858-9526-ReyesDalfoFiolNewLaplacianLayerMaxima",
+  "review_scope": {
+    "boundary_cases": "The first residual removes the spectrum of the singleton zero-token graph. The upper endpoint enters as a right-hand layer. For orders below four the comparisons are vacuous.",
+    "correspondence": {
+      "conclusion": "The kth new-layer maximum is at most the (k+1)st. The Lean proposition states the positive conjecture and the citation candidate proves its negation.",
+      "correspondence": "The pairs of singleton differences model the token moves. The ordinary Laplacian eigenvalues form a multiset, followed by consecutive subtraction and maximum on nonempty support.",
+      "definitions": "Read the token-graph construction on page 2, the ordinary Laplacian convention on page 4, and the singleton and residual-multiset maximum in §3 on page 8.",
+      "hypotheses": "The site ranges over all finite simple undirected graphs on n vertices and every 1 ≤ k < floor(n/2). A decidable adjacency instance exists for every finite graph.",
+      "reviewer": "site-review-NYemBT2we0aPQ38hzA133BUEv4h461YBWOMnscGgrYU",
+      "scope": "The frozen proposition is the full conjecture about the new-layer maxima. Conjecture 3.2 on minima and the distance-regular cospectrality question following Corollary 5.4 have separate coordinates.",
+      "source_statement": "Conjecture 3.3 in §3 of arXiv:2310.16929v1, printed and PDF page 9, asks whether the chain of successive k-spectral radii is nondecreasing for any graph."
+    },
+    "dependencies": "Target.lean imports only Mathlib. The correction qualifies the spectrum name in the private cardinality proof. The pinned TrureTuring result is used in the separate Solution.lean candidate.",
+    "domains": "All finite graph orders are represented by natural n and all labelings by graphs on Fin n. Each individual maximum is defined for levels 1 through floor(n/2), inclusive.",
+    "nonvacuity": "Strict binomial cardinality growth supplies a nonempty residual independently of graph structure. The connected four-vertex star exhibits an admissible comparison at k = 1.",
+    "preparer": "site-publication-6f9b0ce37a80d1939283343961fa739ecbe0d9e5",
+    "reviewer": "site-review-NYemBT2we0aPQ38hzA133BUEv4h461YBWOMnscGgrYU",
+    "source_sha256": "0bc756783f4b436e227b0caaedaaafd64afed644dd345d77e995548e7a9598ba",
+    "target_digest": "a71444ae567c9a0d43f1da79045b0ee6ddada04ba59ac973282ddbb1abc30a57"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "M. A. Reyes",
+      "C. Dalfó",
+      "M. A. Fiol"
+    ],
+    "locator": "§3, Conjecture 3.3, printed and PDF p. 9. The k-spectral radius is defined in Definition 3.1 on p. 8.",
+    "path": "README.md",
+    "prior_credit": "Reyes, Dalfó, and Fiol posed the monotonicity conjecture in 2023. The fixed TrureTuring formalization gives a complete refutation using the connected four-vertex star. Its archive credits Dongsheng Wei for the star and two-token cycle spectral ingredients.",
+    "revision": "6f9b0ce37a80d1939283343961fa739ecbe0d9e5",
+    "sha256": "0bc756783f4b436e227b0caaedaaafd64afed644dd345d77e995548e7a9598ba"
+  },
+  "source_digest": "0bc756783f4b436e227b0caaedaaafd64afed644dd345d77e995548e7a9598ba",
+  "sources": {
+    "README.md": {
+      "sha256": "0bc756783f4b436e227b0caaedaaafd64afed644dd345d77e995548e7a9598ba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Configurations of k tokens, with an edge for one move to an unoccupied vertex. -/\ndef ReyesDalfoFiolLayerMaxima.tokenGraph {V : Type*} [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) : SimpleGraph (Set.powersetCard V k) where\n  Adj s t := ∃ u v, s.val \\ t.val = {u} ∧ t.val \\ s.val = {v} ∧ G.Adj u v\n  symm := ⟨by\n    rintro s t ⟨u, v, hu, hv, h⟩\n    exact ⟨v, u, hv, hu, h.symm⟩⟩\n  loopless := ⟨by\n    rintro s ⟨u, v, hu, hv, h⟩\n    simp at hu⟩\n\ninstance ReyesDalfoFiolLayerMaxima.instTokenGraphDecidableAdj {V : Type*} [Fintype V]\n    [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ) :\n    DecidableRel (ReyesDalfoFiolLayerMaxima.tokenGraph G k).Adj := by\n  unfold ReyesDalfoFiolLayerMaxima.tokenGraph\n  infer_instance\n\nopen ReyesDalfoFiolLayerMaxima (tokenGraph)\n\n/-- The eigenvalues of the ordinary real Laplacian, counted with multiplicity. -/\nnoncomputable def ReyesDalfoFiolLayerMaxima.spectrum {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Multiset ℝ :=\n  Multiset.map (G.isHermitian_lapMatrix ℝ).eigenvalues Finset.univ.val\n\nopen ReyesDalfoFiolLayerMaxima (spectrum)\n\n/-- The multiset of eigenvalues remaining after subtraction of the previous spectrum. -/\nnoncomputable def ReyesDalfoFiolLayerMaxima.layer {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (k : ℕ) : Multiset ℝ := by\n  classical\n  exact spectrum (tokenGraph G k) - spectrum (tokenGraph G (k - 1))\n\nopen ReyesDalfoFiolLayerMaxima (layer)\n\nprivate theorem reyesDalfoFiolSpectrumCard {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] :\n    (spectrum G).card = Fintype.card V := by\n  simp [ReyesDalfoFiolLayerMaxima.spectrum]\n\nprivate theorem reyesDalfoFiolLayerNonempty {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (k : ℕ) (hk : 1 ≤ k) (hkn : k ≤ n / 2) :\n    (layer G k).toFinset.Nonempty := by\n  classical\n  apply Multiset.toFinset_nonempty.mpr\n  intro hz\n  have hs : spectrum (tokenGraph G k) ≤ spectrum (tokenGraph G (k - 1)) :=\n    tsub_eq_zero_iff_le.mp hz\n  have hc := Multiset.card_le_card hs\n  simp only [reyesDalfoFiolSpectrumCard] at hc\n  have card_tokens (j : ℕ) : Fintype.card (Set.powersetCard (Fin n) j) = n.choose j := by\n    simpa only [Nat.card_eq_fintype_card, Fintype.card_fin] using\n      (Set.powersetCard.card (α := Fin n) (n := j))\n  rw [card_tokens, card_tokens] at hc\n  have he := Nat.choose_succ_right_eq n (k - 1)\n  have hk1 : k - 1 + 1 = k := by omega\n  rw [hk1] at he\n  have hp : 0 < n.choose (k - 1) := Nat.choose_pos (by omega)\n  have hlt : k < n - (k - 1) := by omega\n  have hm := Nat.mul_lt_mul_of_pos_left hlt hp\n  rw [← he] at hm\n  have hn : n.choose (k - 1) < n.choose k := (Nat.mul_lt_mul_right (by omega)).mp hm\n  omega\n\n/-- The k-spectral radius from Definition 3.1 on its admissible domain. -/\nnoncomputable def ReyesDalfoFiolLayerMaxima.rho {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (k : ℕ) (hk : 1 ≤ k) (hkn : k ≤ n / 2) : ℝ := by\n  classical\n  exact (layer G k).toFinset.max' (reyesDalfoFiolLayerNonempty G k hk hkn)\n\nopen ReyesDalfoFiolLayerMaxima (rho)\n\n/-- Conjecture 3.3, expressed as the comparison of every pair of successive maxima. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    ∀ (k : ℕ) (hk : 1 ≤ k) (hkn : k < n / 2),\n      rho G k hk (Nat.le_of_lt hkn) ≤\n        rho G (k + 1) (by omega) (by omega)\n",
+    "state": "preparing",
+    "target_digest": "a71444ae567c9a0d43f1da79045b0ee6ddada04ba59ac973282ddbb1abc30a57"
+  },
+  "target_id": "proposition"
+}

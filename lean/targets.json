@@ -24,6 +24,30 @@
           "value": "这条猜想考察增加一个代币时，新出现的拉普拉斯特征值中的最大值如何变化。每一层都按重数扣除上一层继承下来的特征值。"
         }
       },
+      "review": {
+        "boundary_cases": "The first residual removes the spectrum of the singleton zero-token graph. The upper endpoint enters as a right-hand layer. For orders below four the comparisons are vacuous.",
+        "correspondence": {
+          "conclusion": "The kth new-layer maximum is at most the (k+1)st. The Lean proposition states the positive conjecture and the citation candidate proves its negation.",
+          "correspondence": "The pairs of singleton differences model the token moves. The ordinary Laplacian eigenvalues form a multiset, followed by consecutive subtraction and maximum on nonempty support.",
+          "definitions": "Read the token-graph construction on page 2, the ordinary Laplacian convention on page 4, and the singleton and residual-multiset maximum in §3 on page 8.",
+          "hypotheses": "The site ranges over all finite simple undirected graphs on n vertices and every 1 ≤ k < floor(n/2). A decidable adjacency instance exists for every finite graph.",
+          "reviewer": "site-review-NYemBT2we0aPQ38hzA133BUEv4h461YBWOMnscGgrYU",
+          "scope": "The frozen proposition is the full conjecture about the new-layer maxima. Conjecture 3.2 on minima and the distance-regular cospectrality question following Corollary 5.4 have separate coordinates.",
+          "source_statement": "Conjecture 3.3 in §3 of arXiv:2310.16929v1, printed and PDF page 9, asks whether the chain of successive k-spectral radii is nondecreasing for any graph."
+        },
+        "dependencies": "Target.lean imports only Mathlib. The correction qualifies the spectrum name in the private cardinality proof. The pinned TrureTuring result is used in the separate Solution.lean candidate.",
+        "domains": "All finite graph orders are represented by natural n and all labelings by graphs on Fin n. Each individual maximum is defined for levels 1 through floor(n/2), inclusive.",
+        "evidence": {
+          "audit_sha256": "829f5a9bdc423293aad19f5c62ccc7ae5c8913ebf9c77e251d7675a9956021ef",
+          "owner_pull_request": 2,
+          "proposal_sha256": "0e21c43ba83a7b298da6a7b81cdaeb4f595fa771e6ed44e349d01abd69ed6207"
+        },
+        "nonvacuity": "Strict binomial cardinality growth supplies a nonempty residual independently of graph structure. The connected four-vertex star exhibits an admissible comparison at k = 1.",
+        "preparer": "site-publication-6f9b0ce37a80d1939283343961fa739ecbe0d9e5",
+        "reviewer": "site-review-NYemBT2we0aPQ38hzA133BUEv4h461YBWOMnscGgrYU",
+        "source_sha256": "0bc756783f4b436e227b0caaedaaafd64afed644dd345d77e995548e7a9598ba",
+        "target_digest": "a71444ae567c9a0d43f1da79045b0ee6ddada04ba59ac973282ddbb1abc30a57"
+      },
       "source": {
         "authors": [
           "M. A. Reyes",
@@ -36,7 +60,7 @@
         "revision": "6f9b0ce37a80d1939283343961fa739ecbe0d9e5",
         "sha256": "0bc756783f4b436e227b0caaedaaafd64afed644dd345d77e995548e7a9598ba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a71444ae567c9a0d43f1da79045b0ee6ddada04ba59ac973282ddbb1abc30a57"
     }
   }
